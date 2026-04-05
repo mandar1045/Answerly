@@ -36,19 +36,3 @@ For current Chrome builds on Ubuntu/X11, browser screen-share capture can bypass
 5. Share that projector window in Meet/Zoom/Teams.
 
 This keeps the InterHack HUD visible on your machine while excluding it from the shared feed.
-
-## Legacy X11 Capture Experiment
-An older `LD_PRELOAD`-based X11 capture hook is still present in the repo for local experimentation, but it is not the recommended workflow and should not be relied on for calls or demos.
-
-1. Ensure the stealth module is built:
-   ```bash
-   cd src/hide && make
-   ```
-
-2. Launch your browser using the provided wrapper script:
-   ```bash
-   ./launch_secure_browser.sh
-   ```
-   Or manually: `LD_PRELOAD=./src/hide/libx11hide.so google-chrome`
-
-If your browser happens to use an X11 capture path that the hook can intercept, InterHack windows may appear blacked out in the capture stream. On modern Chrome builds, this is often bypassed, which is why OBS is the primary recommendation.
