@@ -1,0 +1,11 @@
+node_modules
+.env
+npm-debug.log*
+.chrome-profile
+.obs-config
+.pytest_cache
+.state
+.codex
+__pycache__/
+*.pyc
+src/hide/*.so

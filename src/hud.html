@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productivity HUD</title>
+    <link rel="stylesheet" href="./hud.css" />
+  </head>
+  <body>
+    <main class="hud-shell">
+      <header class="hud-window-bar">
+        <div class="hud-drag-strip" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <p class="hud-window-copy">Drag here to move. Resize from the window edges.</p>
+        <p class="hud-window-copy" id="shortcutHint">Hide shortcut loading.</p>
+        <p class="hud-window-copy" id="captureStatus">No capture detected.</p>
+      </header>
+
+      <section class="hud-panel hud-section hud-focus-panel">
+        <div class="hud-section-head">
+          <h2>Audio Interceptor</h2>
+          <span class="hud-caption" id="recordingState">Idle</span>
+        </div>
+        <p class="hud-caption" id="recordingHint">
+          Arm the microphone, speak your question, and the HUD will capture the transcript here.
+        </p>
+        <div class="hud-meter" aria-hidden="true">
+          <div class="hud-meter-fill" id="meterFill"></div>
+        </div>
+        <div class="hud-button-row">
+          <button class="hud-button primary" id="armButton" type="button">Arm microphone</button>
+          <button class="hud-button" id="stopButton" type="button" disabled>Stop</button>
+        </div>
+        <label class="hud-field">
+          <span class="hud-label">Captured Transcript</span>
+          <textarea
+            id="questionInput"
+            class="hud-input hud-textarea hud-large-textarea sensitive-panel"
+            rows="8"
+            placeholder="Recorded or typed question text appears here."
+          ></textarea>
+        </label>
+      </section>
+
+      <section class="hud-panel hud-section hud-focus-panel hud-answer-panel">
+        <div class="hud-section-head">
+          <h2>Response Generator</h2>
+          <span class="hud-caption" id="answerState">Waiting for a question</span>
+        </div>
+        <div class="hud-button-row">
+          <button class="hud-button" id="codeWindowButton" type="button">Open code window</button>
+          <button class="hud-button primary" id="generateButton" type="button">Generate response</button>
+          <button class="hud-button" id="copyButton" type="button">Copy response</button>
+        </div>
+        <div class="hud-output sensitive-panel" id="answerOutput">Your drafted answer will appear here.</div>
+      </section>
+
+      <section class="hud-hidden" aria-hidden="true">
+        <span id="apiStatus">Checking API key</span>
+        <span id="modelStatus">Loading models</span>
+        <span id="privacyStatus">Privacy mode off</span>
+        <span id="storageStatus">Loading storage</span>
+        <input id="privacyToggle" type="checkbox" />
+        <span id="sessionCount">0 saved</span>
+        <div id="sessionList"></div>
+        <button id="newSessionButton" type="button">New</button>
+        <button id="saveSessionButton" type="button">Save</button>
+        <input id="titleInput" type="text" />
+        <select id="modeSelect">
+          <option value="coding" selected>Coding</option>
+          <option value="behavioral">Behavioral</option>
+          <option value="system design">System design</option>
+          <option value="general">General</option>
+        </select>
+        <select id="languageSelect">
+          <option>Python</option>
+          <option>JavaScript</option>
+          <option>TypeScript</option>
+        </select>
+        <textarea id="contextInput"></textarea>
+        <textarea id="notesInput"></textarea>
+        <textarea
+          id="transcriptionInput"
+          rows="2"
+          placeholder="Paste or type a transcription line to send into the HUD."
+        ></textarea>
+        <button id="addTranscriptionButton" type="button">Add line</button>
+        <button id="pasteTranscriptionButton" type="button">Paste clipboard</button>
+        <span id="transcriptionCount">0 items</span>
+        <div id="transcriptions"></div>
+        <input id="insightTitleInput" type="text" />
+        <textarea id="insightDetailInput" rows="2"></textarea>
+        <button id="addInsightButton" type="button">Add insight</button>
+        <button id="demoButton" type="button">Demo data</button>
+        <button id="clearButton" type="button">Clear HUD data</button>
+        <span id="insightCount">0 items</span>
+        <div id="insights"></div>
+      </section>
+    </main>
+
+    <script src="./hud.js"></script>
+  </body>
+</html>

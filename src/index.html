@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Practice Assistant</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <section class="hero card">
+        <div>
+          <p class="eyebrow">Ubuntu Desktop App</p>
+          <h1>Interview Practice Assistant</h1>
+          <p class="lede">
+            A visible, consent-based practice tool for mock interviews, coding drills,
+            and answer rehearsal.
+          </p>
+        </div>
+        <div class="hero-meta">
+          <div class="status-pill" id="apiStatus">Checking API key</div>
+          <div class="status-pill muted" id="modelStatus">Loading models</div>
+          <div class="status-pill muted" id="storageStatus">Loading storage</div>
+          <div class="status-pill muted" id="privacyStatus">Privacy mode off</div>
+          <div class="status-pill muted" id="captureStatus">No capture detected</div>
+          <div class="status-pill muted" id="popupStatus">Popup mode off</div>
+        </div>
+      </section>
+
+      <section class="card utility-strip">
+        <div class="utility-copy">
+          <p class="panel-label">Window Mode</p>
+          <h2>Switch between full workspace and compact popup</h2>
+          <p id="popupHint">
+            Popup mode keeps the app visible in a small always-on-top window for legitimate notes and prep during calls.
+          </p>
+          <p class="panel-label" id="shortcutHint">Hide shortcut loading.</p>
+        </div>
+        <label class="toggle">
+          <input id="popupToggle" type="checkbox" />
+          <span class="toggle-track" aria-hidden="true">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span class="toggle-label">Enable popup mode</span>
+        </label>
+      </section>
+
+      <section class="card popup-hero">
+        <div class="popup-hero-row">
+          <div class="popup-brand">
+            <div class="popup-brand-mark" aria-hidden="true"></div>
+            <div>
+              <p class="eyebrow">Practice Copilot</p>
+              <h2>Interview Assistant</h2>
+            </div>
+          </div>
+          <div class="popup-hero-actions">
+            <button class="secondary mini-button" id="popupArmButton" type="button">Arm mic</button>
+            <span class="popup-live-badge">Auto</span>
+          </div>
+        </div>
+        <div class="popup-chip-row">
+          <span class="popup-chip" id="popupModeChip">Behavioral</span>
+          <span class="popup-chip muted-chip" id="popupLanguageChip">Python</span>
+          <span class="popup-chip muted-chip" id="popupRecordingChip">Idle</span>
+        </div>
+      </section>
+
+      <section class="card privacy-strip">
+        <div class="privacy-copy">
+          <p class="panel-label">Privacy Mode</p>
+          <h2>Redact sensitive content for demos and recordings</h2>
+          <p id="privacyHint">
+            When enabled, sensitive content is blurred locally and the app auto-hides if active screen capture is detected.
+          </p>
+        </div>
+        <label class="toggle">
+          <input id="privacyToggle" type="checkbox" />
+          <span class="toggle-track" aria-hidden="true">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span class="toggle-label">Enable privacy mode</span>
+        </label>
+      </section>
+
+      <section class="workspace">
+        <section class="card history">
+          <div class="section-head">
+            <h2>Session Library</h2>
+            <p>Reuse earlier prompts, compare answers, and keep your prep organized.</p>
+          </div>
+          <div class="history-actions">
+            <button class="secondary" id="newSessionButton">New session</button>
+            <button class="secondary" id="saveSessionButton">Save session</button>
+          </div>
+          <div class="history-list sensitive-panel" id="sessionList">
+            <p class="empty-history">No saved sessions yet.</p>
+          </div>
+        </section>
+
+        <section class="card controls">
+          <div class="section-head">
+            <h2>Session Setup</h2>
+            <p>Arm the mic, speak your question, then generate a practice answer.</p>
+          </div>
+
+          <label class="field session-title-field">
+            <span>Session title</span>
+            <input
+              id="titleInput"
+              type="text"
+              placeholder="Example: React frontend mock interview"
+            />
+          </label>
+
+          <label class="field">
+            <span>Interview mode</span>
+            <select id="modeSelect">
+              <option value="behavioral">Behavioral</option>
+              <option value="coding">Coding</option>
+              <option value="system design">System design</option>
+              <option value="general">General</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Preferred coding language</span>
+            <select id="languageSelect">
+              <option>Python</option>
+              <option>JavaScript</option>
+              <option>TypeScript</option>
+            </select>
+          </label>
+
+          <label class="field context-field">
+            <span>Target role or notes</span>
+            <textarea
+              id="contextInput"
+              class="sensitive-panel"
+              rows="4"
+              placeholder="Example: Frontend engineer role, focus on concise answers and React examples."
+            ></textarea>
+          </label>
+
+          <div class="preset-row">
+            <button class="secondary preset" data-preset="behavioral_story">STAR story</button>
+            <button class="secondary preset" data-preset="coding_explain">Coding explain</button>
+            <button class="secondary preset" data-preset="system_tradeoffs">Tradeoffs</button>
+          </div>
+
+          <div class="recording-panel">
+            <div>
+              <p class="panel-label">Voice detection</p>
+              <h3 id="recordingState">Idle</h3>
+              <p id="recordingHint">
+                Click "Arm microphone", then speak naturally. Recording starts when speech is detected and stops after silence.
+              </p>
+            </div>
+            <div class="meter" aria-hidden="true">
+              <div class="meter-fill" id="meterFill"></div>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button class="primary" id="armButton">Arm microphone</button>
+            <button class="secondary" id="stopButton" disabled>Stop</button>
+          </div>
+        </section>
+
+        <section class="card transcript">
+          <div class="section-head">
+            <h2>Question Transcript</h2>
+            <p>You can edit the transcript before generating an answer.</p>
+          </div>
+          <textarea
+            id="questionInput"
+            class="sensitive-panel"
+            rows="12"
+            placeholder="Your spoken question will appear here, or you can type one manually."
+          ></textarea>
+
+          <div class="section-head notes-head">
+            <h2>Practice Notes</h2>
+            <p>Capture follow-ups, weak spots, and what you want to improve next round.</p>
+          </div>
+          <textarea
+            id="notesInput"
+            class="sensitive-panel"
+            rows="7"
+            placeholder="Example: I rushed the opening. Pause before code. Mention complexity earlier."
+          ></textarea>
+        </section>
+      </section>
+
+      <section class="card answer-card">
+        <div class="section-head">
+          <h2>Practice Answer</h2>
+          <p>Answers are drafted for study and rehearsal, not for hidden or deceptive use.</p>
+        </div>
+        <div class="answer-toolbar">
+          <span class="answer-label" id="answerState">Waiting for a question</span>
+          <button class="secondary" id="copyButton">Copy answer</button>
+        </div>
+        <div class="sensitive-panel" id="answerOutput">Your drafted answer will appear here.</div>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

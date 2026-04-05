@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Interview Practice Assistant
+Comment=Visible interview practice assistant popup for Ubuntu
+Exec=/home/mandar12/Desktop/InterHack/run.sh
+Path=/home/mandar12/Desktop/InterHack
+Terminal=false
+Categories=Development;Education;

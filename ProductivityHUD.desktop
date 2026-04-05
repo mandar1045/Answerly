@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Productivity HUD
+Comment=Visible always-on-top productivity HUD for Ubuntu
+Exec=/home/mandar12/Desktop/InterHack/run_hud.sh
+Path=/home/mandar12/Desktop/InterHack
+Terminal=false
+Categories=Utility;Productivity;
+

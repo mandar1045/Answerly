@@ -1,0 +1,25 @@
+{
+  "name": "interview-practice-assistant",
+  "version": "1.0.0",
+  "description": "Visible Ubuntu desktop app for interview practice with voice transcription and OpenAI-powered answer drafting.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE electron . --no-sandbox",
+    "start:safe": "env -u ELECTRON_RUN_AS_NODE electron .",
+    "start:hud": "env -u ELECTRON_RUN_AS_NODE electron . --no-sandbox --disable-gpu --hud",
+    "start:hud:wayland": "env -u ELECTRON_RUN_AS_NODE electron . --no-sandbox --disable-gpu --hud --ozone-platform=x11",
+    "start:obs": "./launch_obs_mode.sh"
+  },
+  "keywords": [
+    "electron",
+    "ubuntu",
+    "interview",
+    "practice",
+    "openai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "electron": "^37.2.0"
+  }
+}
