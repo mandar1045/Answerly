@@ -22,10 +22,8 @@ const hudMode = process.argv.includes("--hud") || process.env.INTERVIEW_ASSISTAN
 let normalBounds = null;
 let activeAnswerStreamController = null;
 let hiddenWindowKeys = new Set();
-let captureHiddenWindowKeys = new Set();
 let toggleVisibilityShortcutRegistered = false;
 let captureMonitor = null;
-let capturePrivacyAutoHidden = false;
 const captureState = {
   detected: false,
   windowKeys: []
@@ -124,11 +122,14 @@ function createWindow() {
     mainWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
   }
 
+  if (process.platform !== "linux") {
+    mainWindow.setContentProtection(privacyMode);
+  }
+
   mainWindow.loadFile(path.join(__dirname, "index.html"));
   mainWindow.on("closed", () => {
     mainWindow = null;
     hiddenWindowKeys.delete("main");
-    captureHiddenWindowKeys.delete("main");
   });
 }
 
@@ -165,12 +166,13 @@ function createHudWindow() {
 
   hudWindow.setAlwaysOnTop(true, "floating");
   hudWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-  hudWindow.setContentProtection(true);
+  if (process.platform !== "linux") {
+    hudWindow.setContentProtection(privacyMode);
+  }
   hudWindow.loadFile(path.join(__dirname, "hud.html"));
   hudWindow.on("closed", () => {
     hudWindow = null;
     hiddenWindowKeys.delete("hud");
-    captureHiddenWindowKeys.delete("hud");
   });
 }
 
@@ -212,11 +214,12 @@ function createCodeWindow() {
 
   codeWindow.setAlwaysOnTop(true, "floating");
   codeWindow.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
-  codeWindow.setContentProtection(true);
+  if (process.platform !== "linux") {
+    codeWindow.setContentProtection(privacyMode);
+  }
   codeWindow.on("closed", () => {
     codeWindow = null;
     hiddenWindowKeys.delete("code");
-    captureHiddenWindowKeys.delete("code");
   });
   codeWindow.loadFile(path.join(__dirname, "code-viewer.html"));
 
@@ -338,24 +341,6 @@ function hideManagedWindows() {
   return true;
 }
 
-function hideManagedWindowsForCapture() {
-  const windowsToHide = getManagedWindows().filter(({ window }) => window.isVisible());
-
-  if (!windowsToHide.length) {
-    return false;
-  }
-
-  captureHiddenWindowKeys = new Set(windowsToHide.map(({ key }) => key));
-
-  windowsToHide
-    .slice()
-    .reverse()
-    .forEach(({ window }) => {
-      window.hide();
-    });
-
-  return true;
-}
 
 function showManagedWindows() {
   const managedWindows = getManagedWindows();
@@ -407,17 +392,9 @@ function toggleManagedWindowsVisibility() {
   const hasVisibleWindow = getManagedWindows().some(({ window }) => window.isVisible());
 
   if (hasVisibleWindow) {
-    capturePrivacyAutoHidden = false;
-    captureHiddenWindowKeys = new Set();
     return hideManagedWindows();
   }
 
-  if (captureHiddenWindowKeys.size) {
-    hiddenWindowKeys = new Set(captureHiddenWindowKeys);
-  }
-
-  capturePrivacyAutoHidden = false;
-  captureHiddenWindowKeys = new Set();
   return showManagedWindows();
 }
 
@@ -471,37 +448,14 @@ function refreshCaptureState() {
   const stateChanged = hasCaptureStateChanged(nextState);
 
   if (!stateChanged) {
-    applyCapturePrivacyMode();
     return getCaptureStatePayload();
   }
 
   captureState.detected = nextState.detected;
   captureState.windowKeys = [...nextState.windowKeys];
-  applyCapturePrivacyMode();
   broadcastCaptureState();
 
   return getCaptureStatePayload();
-}
-
-function applyCapturePrivacyMode() {
-  if (!privacyMode) {
-    if (capturePrivacyAutoHidden && captureHiddenWindowKeys.size) {
-      hiddenWindowKeys = new Set(captureHiddenWindowKeys);
-      showManagedWindows();
-    }
-
-    capturePrivacyAutoHidden = false;
-    captureHiddenWindowKeys = new Set();
-    return;
-  }
-
-  if (captureState.detected && !capturePrivacyAutoHidden) {
-    const didHide = hideManagedWindowsForCapture();
-
-    if (didHide) {
-      capturePrivacyAutoHidden = true;
-    }
-  }
 }
 
 function startCaptureMonitor() {
@@ -628,18 +582,20 @@ ipcMain.handle("privacy:set-mode", async (_event, enabled) => {
   privacyMode = Boolean(enabled);
 
   if (mainWindow && !mainWindow.isDestroyed()) {
+    if (process.platform !== "linux") mainWindow.setContentProtection(privacyMode);
     mainWindow.webContents.send("privacy:changed", privacyMode);
   }
 
   if (hudWindow && !hudWindow.isDestroyed()) {
+    if (process.platform !== "linux") hudWindow.setContentProtection(privacyMode);
     hudWindow.webContents.send("privacy:changed", privacyMode);
   }
 
   if (codeWindow && !codeWindow.isDestroyed()) {
+    if (process.platform !== "linux") codeWindow.setContentProtection(privacyMode);
     codeWindow.webContents.send("privacy:changed", privacyMode);
   }
 
-  applyCapturePrivacyMode();
   broadcastCaptureState();
 
   return {
