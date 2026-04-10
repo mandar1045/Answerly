@@ -2,11 +2,6 @@
 
 Visible Ubuntu desktop app for interview practice with voice transcription and OpenAI-powered answer drafting.
 
-## Run
-```bash
-./run_hud.sh
-```
-
 ## Built-in Privacy Mode
 InterHack now includes a safe, visible Privacy Mode for demos and calls.
 
@@ -41,19 +36,3 @@ For current Chrome builds on Ubuntu/X11, browser screen-share capture can bypass
 5. Share that projector window in Meet/Zoom/Teams.
 
 This keeps the InterHack HUD visible on your machine while excluding it from the shared feed.
-
----
-
-## 📊 GitHub Stats
-
-<p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mandar1045&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=mandar1045&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub Stats" />
-</p>
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mandar1045&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" />
-</p>
