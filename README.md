@@ -47,7 +47,7 @@ This keeps the InterHack HUD visible on your machine while excluding it from the
 ## 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mandar1045&theme=tokyonight&hide_border=true&cache=bust1" alt="GitHub Streak" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mandar1045&theme=tokyonight&hide_border=true" alt="GitHub Streak" />
 </p>
 
 <p align="center">
